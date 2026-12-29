@@ -1,0 +1,34 @@
+﻿@model GymMealCheck.Web.Models.ViewModels.MealCheckViewModel
+@{
+    ViewData["Title"] = Model.MealName;
+    var scoreColour = Model.BalanceScore >= 7 ? "success" : Model.BalanceScore >= 4 ? "warning" : "danger";
+}
+
+<div class="bg-secondary bg-opacity-10 py-2">
+    <div class="container">
+        <h1>@Model.MealName</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <img src="@Model.ImageUrl" class="img-fluid rounded" alt="@Model.MealName" />
+        </div>
+
+        <div class="col-lg-6">
+            <h2 class="h5">Training balance: @Model.BalanceScore out of 10</h2>
+            <div class="progress mb-4" role="progressbar" aria-label="Training balance" aria-valuenow="@Model.BalanceScore" aria-valuemin="0" aria-valuemax="10">
+                <div class="progress-bar bg-@scoreColour" style="width: @(Model.BalanceScore * 10)%"></div>
+            </div>
+
+            <h2 class="h5">Feedback</h2>
+            <p>@Model.Feedback</p>
+
+            <p class="text-muted">Checked on @Model.DateCreated.ToString("dd MMM yyyy, HH:mm")</p>
+
+            <a asp-controller="Meals" asp-action="Check" class="btn btn-primary">Check another meal</a>
+            <a asp-controller="Meals" asp-action="History" class="btn btn-outline-secondary">My meals</a>
+        </div>
+    </div>
+</div>

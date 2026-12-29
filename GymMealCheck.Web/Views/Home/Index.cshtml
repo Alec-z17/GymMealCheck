@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="bg-secondary bg-opacity-10 py-2">
+    <div class="container">
+        <h1>Gym Meal Check</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    <p>Upload a photo of your meal to see how balanced it is for training. Your past checks are saved under My meals.</p>
+
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <a asp-controller="Meals" asp-action="Check" class="btn btn-primary">New meal check</a>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Sign in</a>
+    }
+</div>

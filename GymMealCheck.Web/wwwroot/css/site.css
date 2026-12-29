@@ -1,0 +1,81 @@
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+}
+
+/* Top menu */
+.navbar {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    margin-right: 2rem;
+}
+
+.navbar .nav-link {
+    color: #333;
+    padding: 1rem 0.25rem;
+    margin-right: 1.25rem;
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    text-decoration: none;
+}
+
+    .navbar .nav-link.current {
+        color: #1f7a4d;
+        font-weight: 600;
+        border-bottom-color: #1f7a4d;
+    }
+
+/* Page heading: plain text instead of the grey box */
+main .bg-secondary.bg-opacity-10 {
+    background-color: transparent !important;
+}
+
+main h1 {
+    font-size: 1.9rem;
+    font-weight: 600;
+}
+
+main .container {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+    main .container.py-5 {
+        padding-top: 1rem !important;
+    }
+
+/* Green buttons instead of the default blue */
+.btn-primary,
+.btn-primary:disabled {
+    background-color: #1f7a4d;
+    border-color: #1f7a4d;
+}
+
+    .btn-primary:hover,
+    .btn-primary:focus,
+    .btn-primary:active {
+        background-color: #155c39;
+        border-color: #155c39;
+    }
+
+.btn:focus,
+.form-control:focus {
+    border-color: #1f7a4d;
+    box-shadow: 0 0 0 0.2rem rgba(31, 122, 77, 0.3);
+}

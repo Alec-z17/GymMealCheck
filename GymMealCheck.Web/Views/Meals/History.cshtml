@@ -1,0 +1,46 @@
+﻿@model List<GymMealCheck.Web.Models.ViewModels.MealCheckViewModel>
+@{
+    ViewData["Title"] = "My meals";
+}
+
+<div class="bg-secondary bg-opacity-10 py-2">
+    <div class="container">
+        <h1>My meals</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    @if (Model.Any())
+    {
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Meal</th>
+                    <th>Balance</th>
+                    <th>Date</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var meal in Model)
+                {
+                    var scoreColour = meal.BalanceScore >= 7 ? "bg-success" : meal.BalanceScore >= 4 ? "bg-warning text-dark" : "bg-danger";
+                    <tr>
+                        <td><img src="@meal.ImageUrl" width="80" height="80" class="rounded" alt="@meal.MealName" /></td>
+                        <td>@meal.MealName</td>
+                        <td><span class="badge @scoreColour">@meal.BalanceScore / 10</span></td>
+                        <td>@meal.DateCreated.ToString("dd MMM yyyy, HH:mm")</td>
+                        <td><a asp-controller="Meals" asp-action="Result" asp-route-id="@meal.Id">View</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">No meals found. Check your first meal to start your history.</div>
+    }
+
+    <a asp-controller="Meals" asp-action="Check" class="btn btn-primary">New meal check</a>
+</div>

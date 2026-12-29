@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "New meal check";
+}
+
+<div class="bg-secondary bg-opacity-10 py-2">
+    <div class="container">
+        <h1>New meal check</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+
+            <p class="lead">Upload a photo of your meal and find out how well it supports your training.</p>
+
+            <div id="errorBox" class="alert alert-danger d-none" role="alert"></div>
+
+            <form id="mealForm">
+                <div class="mb-3">
+                    <label for="image" class="form-label">Meal photo (JPG or PNG, up to 10 MB)</label>
+                    <input type="file" id="image" name="image" class="form-control" accept="image/jpeg,image/png" />
+                </div>
+
+                <div class="mb-3">
+                    <img id="preview" class="img-fluid rounded d-none" style="max-height: 350px;" alt="Preview of your meal" />
+                </div>
+
+                <button type="submit" id="submitButton" class="btn btn-primary">Check my meal</button>
+            </form>
+
+            <div id="loading" class="d-none mt-4" role="status">
+                <div class="spinner-border text-primary align-middle" aria-hidden="true"></div>
+                <span class="ms-2">Looking at your meal. This can take up to a minute or two.</span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/check.js" asp-append-version="true"></script>
+}
