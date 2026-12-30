@@ -21,14 +21,23 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     .AddCookie(options =>
     {
         options.LoginPath = "/Account/Login";
-        options.Events.OnRedirectToLogin = context =>
+        options.Events.OnRedirectToLogin = async context =>
         {
             if (context.Request.Path.StartsWithSegments("/api"))
+            {
+                // The API returns 401 with a clear message instead of the login page
                 context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                await context.Response.WriteAsJsonAsync(new
+                {
+                    title = "Unauthorized",
+                    status = 401,
+                    detail = "You are not signed in. Please sign in and try again."
+                });
+            }
             else
+            {
                 context.Response.Redirect(context.RedirectUri);
-
-            return Task.CompletedTask;
+            }
         };
     });
 
@@ -55,7 +64,7 @@ using (var scope = app.Services.CreateScope())
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    
+
     app.UseHsts();
 }
 
